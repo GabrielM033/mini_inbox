@@ -1,0 +1,84 @@
+{
+  "name": "Mini Inbox",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://httpbin.org/get",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "26b47c69-e85d-4c0a-9e78-63a4bf921c27",
+      "name": "Request para httpbin"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "b3ffeeca-ee5e-479c-874d-da539ee41e6d",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1789ce50-28e7-40b7-b19a-aaac47c040b2",
+      "name": "Webhook Ticket",
+      "webhookId": "b3ffeeca-ee5e-479c-874d-da539ee41e6d"
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:5678/tickets",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "1ff63793-2aa8-4bef-91f1-0df098dfd5bb",
+      "name": "GET Tickets"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Request para httpbin": {
+      "main": [
+        [
+          {
+            "node": "GET Tickets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook Ticket": {
+      "main": [
+        [
+          {
+            "node": "Request para httpbin",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "160a4638-711a-421b-becf-f490999ebbf2",
+  "meta": {
+    "instanceId": "07d9997f7123b9629de3f56782b2f46bf3e028ca135183bae6265d070a3b462d"
+  },
+  "id": "J7aRn7SVYloCzBak",
+  "tags": []
+}
